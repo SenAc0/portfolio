@@ -2,17 +2,19 @@
 title: Proyecto de ejemplo
 year: 2026
 description_brief: Descripción breve del proyecto, que es la que aparece en la tarjeta del inicio.
-logo: /images/projects/ejemplo/logo.png
+logo: ../_images/mi-proyecto/logo.png
 ---
 
 El cuerpo de este archivo es la descripción larga, la que se ve en la página de
 detalle. Se escribe en Markdown, así que admite **negritas**, [enlaces](https://example.com),
 listas y capturas de pantalla.
 
-![Pantallas principales de la aplicación](/images/projects/ejemplo/pantallas.png)
+![Pantallas principales de la aplicación](../_images/mi-proyecto/screens.png)
 
-Las imágenes se guardan en `public/images/projects/<proyecto>/` y se referencian
-con una ruta absoluta, que empieza con `/`.
+Las imágenes se guardan en `src/content/projects/_images/<proyecto>/` y se
+referencian con **ruta relativa** (empieza con `../`). Eso es lo que permite que
+Astro las procese: las redimensiona, las convierte a WebP y genera varios
+tamaños para que un móvil no descargue la versión de escritorio.
 
 ## Un subtítulo, si el texto es largo
 

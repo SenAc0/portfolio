@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { getCollection } from 'astro:content';
 import { useTranslations, toLang} from '../i18n/ui';
 
@@ -11,6 +13,10 @@ import Button from './Button.astro';
 
 const me_data = await getCollection('me');
 const me = me_data[0]
+
+// El CV es contenido personal: vive en 'public/cv.pdf', fuera de git. Si no
+// está, el botón no se muestra en vez de apuntar a un archivo inexistente.
+const hasCv = existsSync(join(process.cwd(), 'public', 'cv.pdf'));
 ---
 <section class="min-h-screen relative flex items-center ">
 
@@ -50,9 +56,9 @@ const me = me_data[0]
             >
                 <img src="/github.svg" alt="" class="w-9 h-9">
             </a>
-            <div class="">
-                <Button text={t('presentation.cv')} />
-            </div>
+            {hasCv && (
+                <Button text={t('presentation.cv')} href="/cv.pdf" external />
+            )}
         </div>
     </div>
 

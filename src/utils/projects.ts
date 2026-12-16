@@ -3,7 +3,7 @@ import { languages, type Lang } from '../i18n/ui';
 
 export type Project = CollectionEntry<'projects'>;
 
-/** Quita el prefijo de idioma del id de la colección: 'es/gooda' -> 'gooda'. */
+/** Quita el prefijo de idioma del id de la colección: 'es/mi-proyecto' -> 'mi-proyecto'. */
 export function projectSlug(project: Project): string {
   return project.id.split('/').slice(1).join('/');
 }

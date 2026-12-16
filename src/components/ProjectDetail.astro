@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { useTranslations, toLang } from '../i18n/ui';
@@ -26,9 +27,13 @@ const backHref = `${getRelativeLocaleUrl(lang, '')}#projects`;
     </div>
 
     <div class="section-content">
-        <img
+        <!-- Se ve a 120px de alto; 240 cubre pantallas retina. layout="none"
+             por lo mismo que en ProjectCard: el dimensionado lo hace el style. -->
+        <Image
             src={project.data.logo}
             alt={project.data.title}
+            height={240}
+            layout="none"
             style="max-width: 100%; max-height: 120px; width: auto; height: auto; border-radius: 4px; margin-bottom: 1.5rem;"
         />
 

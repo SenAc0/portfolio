@@ -14,13 +14,13 @@
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.3.1",
-    "flag-icons": "^7.5.0",
     "tailwindcss": "^4.3.3"
   },
   "allowScripts": {
     "esbuild": true
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "typescript": "^7.0.2"
   }
 }

@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+/*
+ * El header es fijo, así que al saltar a '#projects' el título de la sección
+ * quedaría debajo de él. Este margen deja espacio para el header (o, en móvil,
+ * para los botones flotantes).
+ */
+section[id] {
+    scroll-margin-top: 6rem;
+}
+
 .content-section {
     display: flex;
     flex-direction: column;

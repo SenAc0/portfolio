@@ -1,5 +1,5 @@
 import { defineCollection} from 'astro:content';
-import { z } from 'zod';
+import { z } from 'astro/zod';
 import { file, glob } from 'astro/loaders'
 
 
@@ -30,13 +30,22 @@ const aboutthissite = defineCollection({
     })
 });
 
+/**
+ * Un archivo Markdown por proyecto y por idioma, en 'src/content/projects/<idioma>/'.
+ * El id de la entrada queda como 'es/mi-proyecto'; el cuerpo del Markdown es la
+ * descripción larga, así que las capturas se escriben con ![alt](ruta).
+ *
+ * Las imágenes viven en '_images/' y se referencian con ruta relativa para que
+ * Astro las procese: las redimensiona, las convierte a WebP y les calcula
+ * width/height. El helper image() valida que el archivo exista en el build.
+ */
 const projects = defineCollection({
     loader: glob({ base: 'src/content/projects', pattern: '**/*.md' }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
         title: z.string(),
         year: z.number(),
         description_brief: z.string(),
-        logo: z.string(),
+        logo: image(),
     })
 });
 

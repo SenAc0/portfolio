@@ -1,11 +1,18 @@
 ---
-const { text, slug } = Astro.props;
----
+interface Props {
+  text: string;
+  href: string;
+  /** Para enlaces a archivos o sitios externos: abre en otra pestaña. */
+  external?: boolean;
+}
 
+const { text, href, external = false } = Astro.props;
+---
 
 <a
   class="button"
-  href={`project/${slug}`}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
   style="display: inline-block; background-color: #003966; color: white; padding: 0.5rem 1rem; border-radius: 4px; text-decoration: none; cursor: pointer;"
 >{text}</a>
-

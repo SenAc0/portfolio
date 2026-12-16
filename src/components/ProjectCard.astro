@@ -1,16 +1,27 @@
 ---
+import { Image } from 'astro:assets';
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import Button from './Button.astro';
 import { useTranslations, toLang } from '../i18n/ui';
 
 const { title, year, description, orientation, slug, image_logo } = Astro.props;
 
-const t = useTranslations(toLang(Astro.currentLocale));
+const lang = toLang(Astro.currentLocale);
+const t = useTranslations(lang);
+
+// Ruta absoluta con el prefijo de idioma ('/project/x' o '/en/project/x'):
+// una relativa depende de si la URL actual termina en '/'.
+const href = getRelativeLocaleUrl(lang, `project/${slug}`);
 ---
 <!-- Recibe props de un proyecto y presenta en formato de tarjeta -->
 <div class={`flex flex-col ${orientation ? "sm:flex-row-reverse" : "sm:flex-row"} w-full max-w-[800px] p-4 sm:p-16`}>
 
     <div class="image-container mb-4 sm:mb-0 sm:flex-[0_0_200px]">
-        <img src={image_logo} alt={title} style="max-width: 100%; max-height: 100px; width: auto; height: auto; border-radius: 4px;" />
+        <!-- El logo se ve a 100px de alto; 200 cubre pantallas retina y Astro
+             genera el WebP del tamaño justo en vez de servir el original.
+             layout="none" evita el CSS del layout 'constrained', que le pondría
+             object-fit y aspect-ratio a un logo que ya se dimensiona abajo. -->
+        <Image src={image_logo} alt={title} height={200} layout="none" style="max-width: 100%; max-height: 100px; width: auto; height: auto; border-radius: 4px;" />
     </div>
 
     <div class="content flex-1 min-w-0 sm:mx-4">
@@ -21,7 +32,7 @@ const t = useTranslations(toLang(Astro.currentLocale));
         <p class="description" style="font-size: 1rem; font-weight: normal; margin-bottom: 32px;">{description}</p>
 
         <div class={orientation ? "flex-row-reverse" : "flex-row"} style="display: flex; justify-content: flex-end;">
-            <Button  text={t('card.more')} slug={slug}/>
+            <Button text={t('card.more')} href={href} />
 
         </div>
         

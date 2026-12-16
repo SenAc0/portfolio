@@ -1,5 +1,4 @@
 ---
-import 'flag-icons/css/flag-icons.min.css';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { useTranslations, toLang, languages } from '../i18n/ui';
 
@@ -8,7 +7,7 @@ const t = useTranslations(lang);
 
 const other = lang === 'es' ? 'en' : 'es';
 
-// Ruta actual sin el prefijo de idioma: '/en/project/gooda' -> 'project/gooda'
+// Ruta actual sin el prefijo de idioma: '/en/project/mi-proyecto' -> 'project/mi-proyecto'
 const path = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, '').replace(/^\//, '');
 
 // Misma página, en el otro idioma.
@@ -26,19 +25,19 @@ const href = getRelativeLocaleUrl(other, path);
     ]}
 >
     <span class="knob"></span>
-    <span class="fi fi-es"></span>
-    <span class="fi fi-us"></span>
+    <span class="label label-es">ES</span>
+    <span class="label label-en">EN</span>
 </a>
 
 <style>
     .knob,
-    .fi {
+    .label {
         width: 1.5rem;
         height: 1.5rem;
         border-radius: 9999px;
-        background-size: cover;
     }
 
+    /* El círculo blanco se desliza bajo el idioma activo. */
     .knob {
         position: absolute;
         left: 0.25rem;
@@ -46,27 +45,43 @@ const href = getRelativeLocaleUrl(other, path);
         transition: transform 0.3s;
     }
 
-    .fi {
+    .label {
         position: relative;
-        display: block;
-        opacity: 0.4;
-        transition: opacity 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        font-weight: 700;
+        line-height: 1;
+        color: #fff;
+        opacity: 0.6;
+        transition:
+            color 0.3s,
+            opacity 0.3s;
     }
 
-    /* Estado por defecto: español activo. */
-    .fi-es {
+    /*
+     * El idioma activo queda encima del círculo blanco, así que va en azul;
+     * el inactivo se lee sobre el fondo del header y va en blanco atenuado.
+     * Por defecto el activo es español.
+     */
+    .label-es {
+        color: #003966;
         opacity: 1;
     }
 
     .lang-toggle.is-en .knob {
         transform: translateX(2rem);
     }
-    .lang-toggle.is-en .fi-es {
-        opacity: 0.4;
+    .lang-toggle.is-en .label-es {
+        color: #fff;
+        opacity: 0.6;
     }
-    .lang-toggle.is-en .fi-us {
+    .lang-toggle.is-en .label-en {
+        color: #003966;
         opacity: 1;
     }
+
     .lang-toggle:focus-visible {
         outline: 2px solid #fff;
         outline-offset: 2px;

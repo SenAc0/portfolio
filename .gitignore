@@ -40,3 +40,6 @@ public/images/
 
 # others
 .vscode/
+
+# CV personal (servido desde public/)
+public/cv.pdf

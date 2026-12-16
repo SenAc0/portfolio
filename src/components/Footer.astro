@@ -6,10 +6,14 @@ const me_raw = await getCollection('me');
 const me = me_raw[0];
 
 const t = useTranslations(toLang(Astro.currentLocale));
+
+// El sitio es estático: el año se fija al compilar, así que se actualiza con
+// cada nuevo build y no hace falta editarlo a mano cada enero.
+const year = new Date().getFullYear();
 ---
 
 
 
 <footer class="footer" style="display: flex; justify-content: center; align-items: center; padding: 1rem">
-  <p style="margin: 0;">&copy; 2026 {me.data.name}. {t('footer.license')}</p>
+  <p style="margin: 0;">&copy; {year} {me.data.name}. {t('footer.license')}</p>
 </footer>

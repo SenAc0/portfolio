@@ -49,6 +49,7 @@ export const ui = defineUi({
 
     // Accesibilidad
     'a11y.language': 'Cambiar idioma',
+    'a11y.menu': 'Abrir menú',
 
 
     // Metadatos
@@ -87,6 +88,7 @@ export const ui = defineUi({
 
     // Accessibility
     'a11y.language': 'Switch language',
+    'a11y.menu': 'Open menu',
 
     // Metadata
     'meta.title': 'Portfolio',
